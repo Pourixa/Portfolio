@@ -1,7 +1,5 @@
-import './App.css'
+import BallCanvas from './components/BallCanvas'
 
-function App() {
-
+export default function App() {
+  return <BallCanvas />
 }
-
-export default App
