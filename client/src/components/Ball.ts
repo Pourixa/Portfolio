@@ -5,7 +5,7 @@ export class Ball {
   color: string
   gravity = 980
   dragX = 0.1
-  dragY = 0.01
+  dragY = 0.1
   bounce = 1;
   cursorBoost = 240
   startHeightRatio = 0.1

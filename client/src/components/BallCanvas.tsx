@@ -58,7 +58,7 @@ function BallCanvas({ color }: { color: string }) {
       onMouseEnter={trackCursor}
       onMouseMove={trackCursor}
       onMouseLeave={() => ballRef.current?.setCursor(null)}
-      className="block h-[400px] w-screen bg-white text-primary opacity-75 blur-sm dark:opacity-20"
+      className="block h-100 w-screen bg-white text-primary opacity-75 blur-sm dark:opacity-20"
       role="img"
       aria-label="A bouncing ball with a fading trail. Touch it with the cursor to give it a speed boost."
     />
