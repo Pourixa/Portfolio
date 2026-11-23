@@ -6,7 +6,7 @@ export class Ball {
   gravity = 980
   dragX = 0.1
   dragY = 0.01
-  bounce = 0.86
+  bounce = 1;
   cursorBoost = 240
   startHeightRatio = 0.1
   trailColor = 'rgb(255 255 255 / 30%)'

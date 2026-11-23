@@ -1,5 +1,9 @@
-import BallCanvas from './components/BallCanvas'
+import Hero from './components/Hero'
 
 export default function App() {
-  return <BallCanvas />
+  return (
+    <main>
+      <Hero />
+    </main>
+  )
 }
