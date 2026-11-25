@@ -1,5 +1,5 @@
 import { User } from "lucide-react";
-import { MobileMenu } from "./MobileMenu";
+import { MobileMenu } from "./ui/MobileMenu";
 
 export default function Header() {
   return (

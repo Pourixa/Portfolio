@@ -1,6 +1,6 @@
 import { UserRound } from 'lucide-react'
 import '@fontsource/caveat/latin-500.css'
-import BallCanvas from './BallCanvas'
+import BallCanvas from './ui/BallCanvas'
 
 const ballColor = '#E53935'
 
