@@ -28,7 +28,7 @@ export default function About() {
         <a
           className={cn(
             buttonVariants({ variant: "default" }) +
-              " bg-[#0D1117] flex justify-center hover:bg-[#1b2330]",
+              " bg-[#0D1117] flex justify-center hover:bg-[#374760]",
           )}
         >
           <LiaGithub />
