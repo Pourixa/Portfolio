@@ -20,20 +20,18 @@ export default function BuildExperienceTrace({ prop , index , size  }: { prop: e
         <a href={prop.establishmentSite}>{prop.establishmentName}</a>
         {prop.activities.map((activity) => {
           return (
-            <div className="flex items-center justify-between pl-5">
+            <div className="flex items-center justify-between">
                 <div className="flex gap-2 items-center">
                   <span><BsCircleFill className="w-1.5 h-1.5"/></span>
                   <span className="">{activity.activityName}</span>
                 </div>
-              <div className="flex items-center">
-                <span>{activity.startDate.toLocaleDateString()}</span>
-                <span>&nbsp; - &nbsp;</span>
-                <span>{activity.endDate.toLocaleDateString()}</span>
+              <div className="flex items-center gap-2">
+                <span>{activity.startDate.toLocaleDateString(undefined,{month:"short",year:"numeric"})}</span>                <span>{activity.endDate.toLocaleDateString(undefined,{month:"short",year:"numeric"})}</span>
               </div>
             </div>
           );
         })}
-        {index == size - 1 && <div className="h-px w-full -translate-x-2 bg-black self-end"></div>}
+        {index == size - 1 && <div className="h-[0.8px] w-full -translate-x-2 bg-black"></div>}
       </div>
     </div>
   );

@@ -32,9 +32,6 @@ export default function Hero({ portraitSrc }: { portraitSrc?: string }) {
           )}
         </div>
       </div>
-      <p className="pointer-events-none absolute right-5 bottom-3 -rotate-2 font-[Caveat,cursive] text-2xl leading-none font-medium text-foreground/80 md:right-8 md:bottom-5">
-        You can play with the ball!
-      </p>
     </section>
   )
 }

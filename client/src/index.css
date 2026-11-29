@@ -129,6 +129,6 @@
     }
 }
 
-* {
-  /* outline: red 1px solid; */
+html , body {
+  width: 100%;
 }

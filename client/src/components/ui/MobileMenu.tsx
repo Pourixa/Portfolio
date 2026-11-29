@@ -8,21 +8,15 @@ import {
   DrawerTrigger,
 } from "@/components/ui/drawer";
 import { ArrowBigRight, Menu } from "lucide-react";
+import { menuLinks } from "../Header";
 
-const menuLinks = [
-  { href: "#about", label: "About Me" },
-  { href: "#projects", label: "Projects" },
-  { href: "#experiences", label: "Experience" },
-  { href: "#educations", label: "Education" },
-  { href: "#certifications", label: "Certifications" },
-];
 
 export function MobileMenu() {
   const [open, setOpen] = useState(false);
 
   return (
     <Drawer open={open} onOpenChange={setOpen} swipeDirection="right">
-      <DrawerTrigger aria-label="Open menu">
+      <DrawerTrigger className="md:hidden" aria-label="Open menu">
         <Menu aria-hidden="true" />
       </DrawerTrigger>
       <DrawerContent>
