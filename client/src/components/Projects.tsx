@@ -3,17 +3,17 @@ import Project from "./ui/Project";
 const projects = [
   {name:"Game",
     screenShotSrc:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQvW2jXorDcuGUNTFpAegqf0X6FfCi7FLF4WpZ4oyrwqA&s=10"
-    ,githubURL:"",
+    ,githubURL:"g",
     previewLink:"d",
     summery:"kos dadi los gerefti zaneto gyidam jagh zadi jolosh abet omad gofti chera man chi begam azan jende"
   },  {name:"Game",
     screenShotSrc:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQvW2jXorDcuGUNTFpAegqf0X6FfCi7FLF4WpZ4oyrwqA&s=10"
-    ,githubURL:"",
+    ,githubURL:"s",
     previewLink:"d",
     summery:"kos dadi los gerefti zaneto gyidam jagh zadi jolosh abet omad gofti chera man chi begam azan jende"
   },  {name:"Game",
     screenShotSrc:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQvW2jXorDcuGUNTFpAegqf0X6FfCi7FLF4WpZ4oyrwqA&s=10"
-    ,githubURL:"",
+    ,githubURL:"d",
     previewLink:null,
     summery:"kos dadi los gerefti zaneto gyidam jagh zadi jolosh abet omad gofti chera man chi begam azan jende"
   }
