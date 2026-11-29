@@ -1,112 +1,86 @@
 import BuildExperienceTrace from "./ui/BuildActivityTrace";
-export type activity = {
-  activityName: string;
-  startDate: Date;
-  endDate: Date;
-};
+import data from "../../../data/data.json";
+
+export type activity = (typeof data.Activity)[number];
+
 export type experience = {
-  establishmentName: string;
-  establishmentProfileURL: string;
-  establishmentSite: string;
+  establishment: (typeof data.Establishment)[number];
   activities: activity[];
 };
-const experiences: experience[] = [
-  {
-    establishmentName: "Université de Haute-Alsace",
-    establishmentProfileURL:
-      "https://www.uha.fr/fr/uha-1/organisation/facultes-iut-ecoles-d-ingenieurs-1/fsesj-faculte-des-sciences-economiques-sociales-et-juridiques-campus-fonderie.html",
-    establishmentSite: "https://www.uha.fr",
-    activities: [
-      {
-        activityName: "Licence Informatique",
-        startDate: new Date("2025-09-01"),
-        endDate: new Date("2028-06-30"),
-      },
-      {
-        activityName: "Licence Informatique",
-        startDate: new Date("2025-09-01"),
-        endDate: new Date("2028-06-30"),
-      },
-      {
-        activityName: "Licence Informatique",
-        startDate: new Date("2025-09-01"),
-        endDate: new Date("2028-06-30"),
-      },
-    ],
-  },
-  {
-    establishmentName: "Learning Center",
-    establishmentProfileURL: "/images/establishments/lc.png",
-    establishmentSite: "https://learning-center.uha.fr",
-    activities: [
-      {
-        activityName: "Digital Tutor",
-        startDate: new Date("2026-08-17"),
-        endDate: new Date("2027-09-30"),
-      },
-    ],
-  },
-  {
-    establishmentName: "Microsoft",
-    establishmentProfileURL: "/images/establishments/microsoft.png",
-    establishmentSite: "https://www.microsoft.com",
-    activities: [
-      {
-        activityName: "Software Engineering Intern",
-        startDate: new Date("2025-06-01"),
-        endDate: new Date("2025-08-31"),
-      },
-    ],
-  },
-  {
-    establishmentName: "Conservatoire de Mulhouse",
-    establishmentProfileURL: "/images/establishments/conservatoire.png",
-    establishmentSite: "https://www.mulhouse.fr",
-    activities: [
-      {
-        activityName: "Electric Guitar",
-        startDate: new Date("2026-09-01"),
-        endDate: new Date("2028-06-30"),
-      },
-    ],
-  },
-  {
-    establishmentName: "Ubisoft",
-    establishmentProfileURL: "/images/establishments/ubisoft.png",
-    establishmentSite: "https://www.ubisoft.com",
-    activities: [
-      {
-        activityName: "Game Developer",
-        startDate: new Date("2024-03-01"),
-        endDate: new Date("2025-02-28"),
-      },
-    ],
-  },
-];
+
+function dateValue(value: string): number {
+  const dayFirst = value.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+  const date = dayFirst
+    ? new Date(Number(dayFirst[3]), Number(dayFirst[2]) - 1, Number(dayFirst[1]))
+    : new Date(value);
+
+  return Number.isNaN(date.getTime()) ? 0 : date.getTime();
+}
+
+function getExperiences(type: "JOB" | "STUDY"): experience[] {
+  const grouped = new Map<number, experience>();
+
+  data.Activity.filter((item) => item.type === type).forEach((item) => {
+    const establishment = data.Establishment.find(
+      (entry) => entry.id === item.establishmentID,
+    );
+
+    if (!establishment) return;
+
+    const group = grouped.get(establishment.id);
+    if (group) {
+      group.activities.push(item);
+    } else {
+      grouped.set(establishment.id, { establishment, activities: [item] });
+    }
+  });
+
+  return [...grouped.values()]
+    .map((group) => ({
+      ...group,
+      activities: [...group.activities].sort(
+        (a, b) =>
+          Number(a.endDate !== null) - Number(b.endDate !== null) ||
+          dateValue(b.startDate) - dateValue(a.startDate),
+      ),
+    }))
+    .sort(
+      (a, b) =>
+        Number(!a.activities.some((item) => item.endDate === null)) -
+          Number(!b.activities.some((item) => item.endDate === null)) ||
+        Math.max(...b.activities.map((item) => dateValue(item.startDate))) -
+          Math.max(...a.activities.map((item) => dateValue(item.startDate))),
+    );
+}
+
+const jobs = getExperiences("JOB");
+const studies = getExperiences("STUDY");
 
 export default function Experiences() {
   return (
-    <div className="p-2 flex flex-col">
-      <div className="p-2" id="experiences">
+    <div className="flex flex-col p-2">
+      <section className="p-2" id="experiences">
         <h1 className="text-center text-3xl">Work Experience</h1>
-        {experiences.map((exp, idx) => (
+        {jobs.map((exp, idx) => (
           <BuildExperienceTrace
+            key={exp.establishment.id}
             prop={exp}
             index={idx}
-            size={experiences.length}
+            size={jobs.length}
           />
         ))}
-      </div>
-      <div className="p-2" id="educations">
+      </section>
+      <section className="p-2" id="educations">
         <h1 className="text-center text-3xl">Educations</h1>
-        {experiences.map((exp, idx) => (
+        {studies.map((exp, idx) => (
           <BuildExperienceTrace
+            key={exp.establishment.id}
             prop={exp}
             index={idx}
-            size={experiences.length}
+            size={studies.length}
           />
         ))}
-      </div>
+      </section>
     </div>
   );
 }

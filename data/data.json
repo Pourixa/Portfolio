@@ -1,0 +1,114 @@
+{
+  "Config": [
+    {
+      "about": "Hello, I’m Pourya! I’m based in Mulhouse, France, and I’m a computer science student. I first became interested in this field as a child through playing video games. One project I’ve particularly enjoyed working on is Xenia. Outside of coding, you’ll usually find me practicing guitar. If you’re interested in collaborating with me, I’d love to hear from you!",
+      "email": "pourya.mansouri.hb@gmail.com",
+      "linkedin": "https://fr.linkedin.com/in/pourixa",
+      "github": "https://github.com/Pourixa"
+    }
+  ],
+  "Project": [
+    {
+      "id": 1,
+      "photoURL": "https://github.com/Pourixa/Xenia/blob/main/1_001.jpg?raw=true",
+      "projectName": "Xenia",
+      "githubURL": "https://github.com/Pourixa/Xenia",
+      "previewURL": "https://xenia-virid.vercel.app/",
+      "summery": "A full-stack social application inspired by Twitter and Threads. Xenia lets people share short posts and images, discover other users, and follow conversations through likes, comments, and activity notifications."
+    },
+    {
+      "id": 2,
+      "photoURL": "https://github.com/Pourixa/Whisp/blob/main/docs/screenshots/whisp-home.jpg?raw=true",
+      "projectName": "Whisp",
+      "githubURL": "https://github.com/Pourixa/Whisp",
+      "previewURL": "https://whisp-gray.vercel.app/",
+      "summery": "A full-stack messaging application for one-to-one and group conversations. Whisp lets users find people, exchange text and image messages in real time, manage friend requests, and personalize their profiles."
+    },
+    {
+      "id": 3,
+      "photoURL": "https://github.com/Pourixa/CVBuilder/blob/main/docs/screenshots/overview.jpg?raw=true",
+      "projectName": "CVBuilder",
+      "githubURL": "https://github.com/Pourixa/CVBuilder",
+      "previewURL": "https://cv-designer-theta.vercel.app/",
+      "summery": "A React CV editor with an instant document preview. Edit personal details, experience, education, certificates, skills, and languages, then use the browser's print dialog to print the result or save it as a PDF."
+    },
+    {
+      "id": 4,
+      "photoURL": "https://github.com/Pourixa/Where-s-Waldo/raw/main/docs/screenshots/game.jpg",
+      "projectName": "Where's Waldo?",
+      "githubURL": "https://github.com/Pourixa/Where-s-Waldo",
+      "previewURL": "https://where-s-waldo-wheat.vercel.app/Vault-0",
+      "summery": "A full-stack visual search game: explore an illustrated scene, find three target characters, and submit a completion time to a scene-specific leaderboard. The React frontend handles the image interaction, while an Express API checks guesses against target coordinates stored in PostgreSQL."
+    }
+  ],
+  "Activity": [
+    {
+      "id": 1,
+      "name": "Accueil ",
+      "startDate": "25/11/2024",
+      "endDate": "29/11/2024",
+      "type": "JOB",
+      "establishmentID": 1
+    },
+    {
+      "id": 2,
+      "name": "Jardinier",
+      "startDate": "20/07/2026",
+      "endDate": "31/07/2026",
+      "type": "JOB",
+      "establishmentID": 2
+    },
+    {
+      "id": 3,
+      "name": "Tutorat",
+      "startDate": "21/08/2026",
+      "endDate": "11/09/2026",
+      "type": "JOB",
+      "establishmentID": 3
+    },
+    {
+      "id": 4,
+      "name": "Monitorat",
+      "startDate": "25/09/2026",
+      "endDate": null,
+      "type": "JOB",
+      "establishmentID": 3
+    },
+    {
+      "id": 5,
+      "name": " Licence Informatique",
+      "startDate": "01/09/2025",
+      "endDate": null,
+      "type": "STUDY",
+      "establishmentID": 3
+    },
+    {
+      "id": 6,
+      "name": "Diplôme Universitaire",
+      "startDate": "01/09/2024",
+      "endDate": "15/04/2025",
+      "type": "STUDY",
+      "establishmentID": 1
+    }
+  ],
+  "Establishment": [
+    {
+      "id": 1,
+      "name": "CY Cergy Paris Université",
+      "profileURL": "https://pbs.twimg.com/profile_images/1327324611688665089/cGmnX8tA_200x200.jpg",
+      "siteURL": "https://www.cyu.fr/"
+    },
+    {
+      "id": 2,
+      "name": "Ville de Mulhouse",
+      "profileURL": "https://media.licdn.com/dms/image/v2/D4D0BAQFuGe_ORsfEJQ/company-logo_200_200/company-logo_200_200/0/1712910412766/ville_de_mulhouse_logo?e=2147483647&v=beta&t=81WChixdv5JzF6jphYK5XtKRCd6KP3lpXBWPaW68vSI",
+      "siteURL": "https://www.mulhouse.fr/"
+    },
+    {
+      "id": 3,
+      "name": "L'Université de Haute-Alsace",
+      "profileURL": "https://media.licdn.com/dms/image/v2/D4E0BAQF9Y9OEkiBfRg/company-logo_200_200/B4EZuNeeixHMAM-/0/1767605135895/universite_de_haute_alsace_logo?e=2147483647&v=beta&t=b3EhOZZOq2z45AAGDEmBn9-pUM9yW7JozEqsFTB7xok",
+      "siteURL": "https://www.uha.fr/fr/index.html"
+    }
+  ]
+}
