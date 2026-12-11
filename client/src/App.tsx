@@ -7,7 +7,7 @@ export default function App() {
   return (
     <main>
       <Header/>
-      <Hero/>
+      <Hero portraitSrc='../../data/me.jpg'/>
       <About/>
       <Projects/>
       <Experiences/>

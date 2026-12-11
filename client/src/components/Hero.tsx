@@ -1,10 +1,10 @@
-import { UserRound } from 'lucide-react'
 import '@fontsource/caveat/latin-500.css'
 import BallCanvas from './ui/BallCanvas'
-
+import { Avatar, AvatarImage } from './ui/avatar'
+import me from "../../../data/me.jpg"
 const ballColor = '#E53935'
 
-export default function Hero({ portraitSrc }: { portraitSrc?: string }) {
+export default function Hero() {
   return (
     <section aria-labelledby="hero-title" className="relative isolate overflow-hidden border-b border-border bg-background">
       <BallCanvas color={ballColor} />
@@ -24,13 +24,9 @@ export default function Hero({ portraitSrc }: { portraitSrc?: string }) {
             <span className="font-medium text-amber-800 dark:text-amber-300">optimization</span>.
           </p>
         </div>
-        <div className="grid size-20 shrink-0 place-items-center overflow-hidden rounded-full border border-border bg-muted md:size-40">
-          {portraitSrc ? (
-            <img src={portraitSrc} alt="Pourya" className="size-full object-cover" />
-          ) : (
-            <UserRound aria-hidden="true" strokeWidth={1.25} className="size-1/2 text-muted-foreground" />
-          )}
-        </div>
+            <Avatar className={"w-42 h-42"}>
+              <AvatarImage src={me} className={"scale-100"}/>
+            </Avatar>
       </div>
     </section>
   )
