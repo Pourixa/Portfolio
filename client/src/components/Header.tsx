@@ -10,7 +10,7 @@ export const menuLinks = [
 
 export default function Header() {
   return (
-    <header className="z-999 flex p-2 sticky top-0 bg-background items-center justify-between border-b-2">
+    <header className="sticky top-0 z-10 flex p-2 bg-background items-center justify-between border-b-2">
         <Avatar size={"lg"} className={"after:border-none"}>
           <AvatarImage src={logoUrl}/>
         </Avatar>

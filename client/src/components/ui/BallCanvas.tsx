@@ -1,7 +1,8 @@
 import { useEffect, useRef, type MouseEvent } from 'react'
+import { cn } from 'cn'
 import { Ball } from './Ball'
 
-function BallCanvas({ color }: { color: string }) {
+function BallCanvas({ color, className }: { color: string; className?: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const ballRef = useRef<Ball | null>(null)
 
@@ -58,7 +59,7 @@ function BallCanvas({ color }: { color: string }) {
       onMouseEnter={trackCursor}
       onMouseMove={trackCursor}
       onMouseLeave={() => ballRef.current?.setCursor(null)}
-      className="block h-100 w-screen bg-white text-primary opacity-75 blur-sm dark:opacity-20"
+      className={cn('block bg-white text-primary opacity-75 blur-sm dark:opacity-20', className ?? 'h-100 w-screen')}
       role="img"
       aria-label="A bouncing ball with a fading trail. Touch it with the cursor to give it a speed boost."
     />

@@ -6,9 +6,9 @@ const ballColor = '#E53935'
 
 export default function Hero() {
   return (
-    <section aria-labelledby="hero-title" className="relative isolate overflow-hidden border-b border-border bg-background">
-      <BallCanvas color={ballColor} />
-      <div className="pointer-events-none absolute inset-x-0 top-0 bottom-12 mx-auto flex max-w-5xl flex-col-reverse items-center justify-center gap-5 px-6 text-center md:bottom-0 md:flex-row md:justify-between md:gap-12 md:px-12 md:text-left">
+    <section aria-labelledby="hero-title" className="relative isolate min-h-100 overflow-hidden border-b border-border bg-background">
+      <BallCanvas color={ballColor} className="absolute inset-0 h-full w-full" />
+      <div className="pointer-events-none relative mx-auto flex min-h-100 max-w-5xl flex-col-reverse items-center justify-center gap-5 px-6 py-8 text-center md:flex-row md:justify-between md:gap-12 md:px-12 md:text-left">
         <div>
           <p className="mb-3 text-sm font-medium tracking-wide text-foreground">
             Welcome to my portfolio!
